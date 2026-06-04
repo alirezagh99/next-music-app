@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcrypt";
-import { prisma } from "@/lib/prisma"; // adjust to your project
+import { prisma } from "@/lib/prisma";
 import { signToken } from "@/lib/jwt";
 
 export async function POST(request: Request, response: Response) {
   try {
-    const salt = bcrypt.genSaltSync();
+    // const salt = bcrypt.genSaltSync();
     const { email, password } = await request.json();
 
     if (!email || !password) {

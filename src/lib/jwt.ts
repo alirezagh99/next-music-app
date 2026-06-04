@@ -2,6 +2,11 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
 
+type JwtPayload = {
+  userId: number;
+  email: string;
+};
+
 export async function signToken(payload: JWTPayload) {
   return await new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
@@ -10,7 +15,7 @@ export async function signToken(payload: JWTPayload) {
     .sign(secret);
 }
 
-export async function verifyToken(token: string) {
+export async function verifyToken(token: string): Promise<JwtPayload> {
   const { payload } = await jwtVerify(token, secret);
-  return payload;
+  return payload as JwtPayload;
 }
