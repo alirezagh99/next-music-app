@@ -35,6 +35,8 @@ const run = async () => {
     update: {},
     create: {
       email: "user@test.com",
+      firstName: "Alireza",
+      lastName: "Qasemi",
       password: bcrypt.hashSync("password", salt),
     },
   });

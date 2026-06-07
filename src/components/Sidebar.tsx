@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@chakra-ui/react";
@@ -8,6 +10,7 @@ import {
   MdPlaylistAdd,
   MdFavorite,
 } from "react-icons/md";
+import { usePlaylist } from "@/lib/hooks";
 
 const navMenu = [
   {
@@ -39,9 +42,11 @@ const musicMenu = [
   },
 ];
 
-const playlists = new Array(30).fill(1).map((_, i) => `Playlist ${i + 1}`);
+// const playlists = new Array(30).fill(1).map((_, i) => `Playlist ${i + 1}`);
 
 export const Sidebar = () => {
+  const { playlists, isLoading } = usePlaylist();
+
   return (
     <div className="w-full h-[calc(100vh-100px)] bg-black px-1.25! text-gray-600">
       <div className="py-5! h-full">
@@ -87,13 +92,19 @@ export const Sidebar = () => {
         <Separator />
         <div className="py-5! overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-700 hover:scrollbar-thumb-gray-500 scrollbar-track-black h-[66%] ">
           <ul>
-            {playlists.map((playlist) => {
-              return (
-                <li key={playlist} className="px-5!">
-                  <Link href={"/"}>{playlist}</Link>
-                </li>
-              );
-            })}
+            {isLoading ? (
+              <div>Loading...</div>
+            ) : (
+              playlists.playlists.map((playlist: any) => {
+                return (
+                  <li key={playlist.id} className="px-5!">
+                    <Link href={`/playlist/${playlist.id}`}>
+                      {playlist.name}
+                    </Link>
+                  </li>
+                );
+              })
+            )}
           </ul>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { PlayerBar } from "./PlayerBar";
 import { Sidebar } from "./Sidebar";
 
 export const PlayerLayout = ({ children }: { children: React.ReactNode }) => {
@@ -7,9 +8,13 @@ export const PlayerLayout = ({ children }: { children: React.ReactNode }) => {
         <Sidebar />
       </div>
 
-      <div className="ml-62.5 mb-25">{children}</div>
+      <div className="ml-62.5 mb-25">
+        <div className="h-[calc(100vh-100px)]">{children}</div>
+      </div>
 
-      <div className="absolute left-0 bottom-0">Player</div>
+      <div className="absolute left-0 bottom-0">
+        <PlayerBar />
+      </div>
     </div>
   );
 };
